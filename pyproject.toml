@@ -1,0 +1,21 @@
+[project]
+name = "refund-evidence-example"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["organetic-yuce==0.3.3"]
+
+[dependency-groups]
+dev = ["coverage>=7.6,<8"]
+
+[tool.uv]
+package = false
+
+[tool.coverage.run]
+source = ["src", "scripts"]
+relative_files = true
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+precision = 2

@@ -1,0 +1,14 @@
+{
+  "hours": {
+    "audit_root": "d29069b42045cee3cc6e4dfa8fb4cc34c2a2ee23406532972a8ffb95955797b1",
+    "wal_head": "ebb0e4c3fc35dca98ca5a0922ae4f8de7aee88a08a66cdb2b245d0af0389c8a2"
+  },
+  "shortened": {
+    "audit_root": "6854a0b8b9bf050d8064adc2b8ff8484a7192241f61adc0fe74891006b8a500b",
+    "wal_head": "a6b56390199e809dce4fb7d3f177780f2dc821ea4b2505ca5f63fcc71b29573b"
+  },
+  "withdrawal": {
+    "audit_root": "14a1d40358cba5bc511229ba855ac99182270a5af3cbc82917345925ffe1192b",
+    "wal_head": "bb3f66960d7e9547aedc117d8c631a090e2552b0934bb4f3872fa946dd1b0285"
+  }
+}

@@ -6,10 +6,32 @@ control kernel for AI agent teams. Every conclusion rests on a byte-exact
 quote; when a source is withdrawn, the kernel names the conclusions that lost
 their support, from the record rather than from a model.
 
-> **Status: seed.** This repository is at its starting point: only this README
-> exists. The sections marked *planned* describe the scaffold this template is
-> meant to grow into; they are not claims about files present today. Nothing
-> here is published or archived yet.
+### Which sentence needs another look?
+
+The [refund manuscript](manuscript/refunds.md) promises a payment window
+and asks for an order number. Withdraw the payment terms and only the first
+sentence needs review. Replace the policy with one that adds opening hours
+and both sentences need checking until their evidence is recorded again.
+
+[Read the generated report](evidence/refunds/report.md) or reproduce it with
+Python 3.10+ and [uv](https://docs.astral.sh/uv/). Run these commands from
+the project root. Prepare the locked dependencies once with network access:
+
+```sh
+uv sync --frozen
+```
+
+Then run the example offline with one command:
+
+```sh
+uv run --offline --frozen python -m scripts.refund
+```
+
+This prints the report and creates a fresh directory under `output/`.
+Each of the three journals must match its committed final receipt before the
+report is printed. No API key, model, or background server is required.
+See [how the example works](docs/refunds.md) for the checks, coverage
+command, and the difference between a missing passage and a revised source.
 
 ## When to use this template
 
@@ -35,7 +57,7 @@ that changed. YuCe puts a deterministic record around that work.
 | Property | What it means for your project |
 | --- | --- |
 | **Exact quotes** | An `observe` is accepted only when the quote's bytes occur in the source document the agent was leased. |
-| **Grounds** | A `claim` names the quotes it rests on; under the default rules (`r2r-audit-rules/4`, since 0.3.0) it may also rest on other claims. Every named ground is required. |
+| **Grounds** | A `claim` names the quotes it rests on; it can also rest on other claims. New journals in 0.3.3 default to `r2r-audit-rules/5`. All named grounds are required by default. With two or more alternatives, `basis_rule: "any"` allows a surviving ground to keep the claim standing. |
 | **Withdrawal with cascade** | Withdraw a quote or a passage of text: every claim resting on it loses its support at once, while independently grounded claims stay standing. History is not rewritten. |
 | **Hash-chained journal** | Every accepted step is a frame in an append-only journal, written and synced before state changes. Reopening replays the journal to the same roots. |
 | **No model in the kernel** | Rust, Apache-2.0. Agents of any model connect over MCP, the `yuce` CLI, or the thin Python client (`import yuce`). |
@@ -49,17 +71,17 @@ from it. See [Limits to carry into your project](#limits-to-carry-into-your-proj
 To start a project, fork or copy this repository, put your UTF-8 sources under
 `sources/`, and follow these steps.
 
-### 1. Install YuCe
+### 1. Use the prepared environment
 
-```bash
-pip install organetic-yuce
-yuce --version        # yuce 0.3.2 or later
-```
+The example pins `organetic-yuce==0.3.3` in `pyproject.toml`. For the
+manual commands below, activate the environment created by `uv sync --frozen`
+(`source .venv/bin/activate` in Bash or `.venv\Scripts\Activate.ps1` in
+PowerShell). Check that `yuce --version` reports `yuce 0.3.3`.
 
-On Windows x86-64, Linux x86-64 (glibc 2.35+), and macOS the wheel bundles the
-`yuce` command alongside the Python client; on other platforms it installs the
-client only. Do **not** `pip install yuce` — that name on PyPI is an unrelated
-project. `uvx organetic-yuce ...` runs it without a global install.
+Use a platform with a bundled executable: Windows x86-64, Linux x86-64
+(glibc 2.35+), or macOS on Intel or Apple silicon. The client-only wheel
+does not include the executable required here. Leave `YUCE_BIN` unset so the
+example uses the binary from the locked package.
 
 ### 2. Pick how agents connect
 
@@ -91,7 +113,9 @@ file to yourself.
 
 ### 3. Worked example: quote, claim, withdrawal, verification
 
-No server, no model, no API key — one agent driving the journal step by step:
+For a manual walkthrough, use an **empty scratch directory** after activating
+the environment. The following Bash commands write their own fixture files.
+The offline command above already runs this case and both replacements.
 
 ```bash
 mkdir -p sources evidence
@@ -171,8 +195,7 @@ yuce audit-serve --profile solo --docs ./sources --questions evidence/questions.
   --listen 127.0.0.1:8787
 ```
 
-An agent joins through the Python client (`pip install organetic-yuce` provides
-`import yuce`); this sketch is illustrative:
+The installed package includes the Python client. This sketch shows how to join:
 
 ```python
 import yuce
@@ -193,33 +216,17 @@ An MCP client joins the same server as one agent through `yuce mcp-bridge`
 withdrawal and closing tools. The server is plain TCP with no TLS: keep it on
 `127.0.0.1` or inside a network you trust.
 
-## Suggested project layout (planned)
+## Project layout
 
-This is the layout the template is meant to carry, following the workflow
-above. None of it exists in the seed yet beyond this README:
-
-```
-project-root/
-├── sources/                 # immutable UTF-8 text sources, one file per version — never edit in place
-├── evidence/
-│   ├── run.wal              # append-only YuCe journal — never edit by hand
-│   ├── lines-*.json         # batches of observe / claim / done records (5–40 lines each)
-│   ├── withdraw-*.txt       # exact text withdrawn from a source
-│   └── report-*.md          # reports regenerated from the journal
-├── scripts/                 # thin entrypoints: record, withdraw, report, verify
-├── src/                     # report and analysis code that reads the journal
-├── tests/                   # tests over src/ and scripts/ (no mocks)
-└── output/                  # rendered reports, figures, receipts and checkpoints
-```
-
-Scaffold still to be added:
-
-- [ ] the checked-in worked example under `sources/` and `evidence/`, with its generated report
-- [ ] `scripts/` entrypoints for recording lines, withdrawing text, reporting, and running `audit-verify --expect`
-- [ ] `docs/` notes on the record format, receipt and checkpoint custody, and adding a second agent
-- [ ] `tests/` asserting the journal verifies and the report's standing claims match `audit-read active-claims`
-- [x] `.gitignore` for `.yuce-env/`, `.yuce/`, `*.subjects.json`, and private scratch journals (`try.wal`, `*.try.wal`)
-- [x] a `LICENSE` for this template (MIT; YuCe itself remains Apache-2.0)
+| Path | Purpose |
+|---|---|
+| `manuscript/` | Two sentences for an author to review |
+| `sources/` | Immutable versions of the policy and a separate withdrawal notice |
+| `evidence/` | Sentence bindings, pinned receipts, and the expected report |
+| `scripts/` | Command to run and verify all scenarios |
+| `src/` | Journal adapter, evidence mapping, and report rendering |
+| `tests/` | Real kernel checks and negative controls |
+| `output/` | Generated journals, batches, traces, and reports, ignored by Git |
 
 ## Custody notes
 

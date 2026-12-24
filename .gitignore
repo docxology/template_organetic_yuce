@@ -11,3 +11,10 @@
 # Private scratch journals (e.g. evidence/try.wal)
 try.wal
 *.try.wal
+
+# Local offline example runs and Python tooling
+/.venv/
+/output/
+__pycache__/
+.coverage
+.coverage.*
