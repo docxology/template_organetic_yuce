@@ -1,0 +1,14 @@
+{
+  "refund-window": {
+    "sentence": "A refund is paid within 14 days.",
+    "quote": "Refunds are paid within 14 days.",
+    "subject": "refund window",
+    "object": "14 days"
+  },
+  "order-number": {
+    "sentence": "An order number is required.",
+    "quote": "The customer gives the order number.",
+    "subject": "order number",
+    "object": "required"
+  }
+}

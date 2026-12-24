@@ -1,0 +1,5 @@
+sources/** text eol=lf
+manuscript/** text eol=lf
+evidence/** text eol=lf
+*.py text eol=lf
+uv.lock text eol=lf
