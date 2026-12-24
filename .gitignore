@@ -1,0 +1,13 @@
+# Local YuCe environment
+.yuce-env/
+
+# Hidden YuCe state folders (default MCP journal and subject tokens)
+.yuce/
+
+# Agent token files, including the shared-server example
+*.subjects.json
+/evidence/subjects.json
+
+# Private scratch journals (e.g. evidence/try.wal)
+try.wal
+*.try.wal

@@ -160,14 +160,14 @@ it off for the measured three-or-more-reader profile.
 cat > evidence/questions.json <<'EOF'
 [{"id": "q1", "text": "What do these documents say about refunds?", "about": ["refund"]}]
 EOF
-cat > evidence/subjects.json <<'EOF'
+cat > evidence/agents.subjects.json <<'EOF'
 {"subjects": [
   {"id": "reader-1", "role": "swarm", "token": "replace-with-a-secret-1"},
   {"id": "owner",    "role": "owner", "token": "replace-with-a-secret-2"}
 ]}
 EOF
 yuce audit-serve --profile solo --docs ./sources --questions evidence/questions.json \
-  --run-id demo --wal evidence/team.wal --subjects evidence/subjects.json \
+  --run-id demo --wal evidence/team.wal --subjects evidence/agents.subjects.json \
   --listen 127.0.0.1:8787
 ```
 
@@ -218,8 +218,8 @@ Scaffold still to be added:
 - [ ] `scripts/` entrypoints for recording lines, withdrawing text, reporting, and running `audit-verify --expect`
 - [ ] `docs/` notes on the record format, receipt and checkpoint custody, and adding a second agent
 - [ ] `tests/` asserting the journal verifies and the report's standing claims match `audit-read active-claims`
-- [ ] `.gitignore` for `.yuce-env/`, `*.subjects.json`, and private scratch journals
-- [ ] a `LICENSE` chosen before anything is published or archived
+- [x] `.gitignore` for `.yuce-env/`, `.yuce/`, `*.subjects.json`, and private scratch journals (`try.wal`, `*.try.wal`)
+- [x] a `LICENSE` for this template (MIT; YuCe itself remains Apache-2.0)
 
 ## Custody notes
 
@@ -237,7 +237,9 @@ Scaffold still to be added:
   `--wal evidence/try.wal`, and compare the reports) before running it on the
   real journal.
 - **Keep these out of git:** `.yuce-env/` (the local environment),
-  `*.subjects.json` (agent tokens), and private scratch journals. The hidden
+  `.yuce/` (the default MCP journal and tokens), `*.subjects.json` (agent
+  tokens), and private scratch journals (for example `evidence/try.wal` or a
+  `*.try.wal` file). The root `.gitignore` covers all of these. The hidden
   `.yuce/` folder is skipped when a docs folder is scanned.
 - **Anchor the journal outside its writer's reach.** A hash chain alone does not
   authenticate history; keep receipts or signed checkpoints (`yuce keygen`,
@@ -276,5 +278,6 @@ Scaffold still to be added:
 
 YuCe (玉策 → 玉冊) is an open-source project by Aset Uisin, Organetic Sphere
 (<https://organetic.ai>), licensed Apache-2.0. This template repository lives in
-the [docxology](https://github.com/docxology) organization; it has no license
-file yet.
+the [docxology](https://github.com/docxology) organization and is licensed
+under the MIT License (see `LICENSE`). The MIT license covers this template
+only; YuCe itself remains Apache-2.0.
