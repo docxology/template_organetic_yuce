@@ -288,3 +288,14 @@ YuCe (玉策 → 玉冊) is an open-source project by Aset Uisin, Organetic Sphe
 the [docxology](https://github.com/docxology) organization and is licensed
 under the MIT License (see `LICENSE`). The MIT license covers this template
 only; YuCe itself remains Apache-2.0.
+
+## Citation, license, and verification
+
+- Citation metadata: [CITATION.cff](CITATION.cff) (version `0.1.0`, license
+  MIT, repository-code `https://github.com/docxology/template_organetic_yuce`).
+- License: [MIT License](LICENSE) covers this template; YuCe remains
+  Apache-2.0.
+- Documentation: [docs/README.md](docs/README.md) maps the guide, API
+  reference, and manuscript sources under [docs/manuscript/](docs/manuscript/).
+- Verification: [docs/verification.md](docs/verification.md) lists the exact
+  offline test, coverage, reproduction, and manuscript commands.

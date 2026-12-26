@@ -1,0 +1,27 @@
+paper:
+  title: "template_organetic_yuce: Evidence-Grounded Refund Review Example"
+  version: "0.1.0"
+
+authors:
+  - name: "Daniel Ari Friedman"
+
+publication:
+  repository_url: "https://github.com/docxology/template_organetic_yuce"
+  license: "MIT"
+  visibility: "public"
+
+keywords:
+  - evidence
+  - provenance
+  - yuce
+  - template
+
+files:
+  - refunds.md
+
+# Equivalence note: docs/manuscript/refunds.md is a byte-identical copy of
+# manuscript/refunds.md, the path referenced by src/refunds.py and
+# tests/test_refund.py. Keep both in sync when editing the example manuscript.
+manuscript:
+  code_referenced_path: "manuscript/refunds.md"
+  canonical_path: "docs/manuscript/refunds.md"

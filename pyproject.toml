@@ -5,7 +5,7 @@ requires-python = ">=3.10"
 dependencies = ["organetic-yuce==0.3.3"]
 
 [dependency-groups]
-dev = ["coverage>=7.6,<8"]
+dev = ["coverage>=7.6,<8", "pyyaml>=6.0"]
 
 [tool.uv]
 package = false
@@ -14,6 +14,9 @@ package = false
 source = ["src", "scripts"]
 relative_files = true
 branch = true
+# Standard-compliance tooling scripts are exercised by CI/manuscript render
+# steps, not by the refund-example unit test suite.
+omit = ["scripts/render_manuscript.py", "scripts/check_versioning.py"]
 
 [tool.coverage.report]
 show_missing = true

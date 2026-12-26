@@ -7,7 +7,7 @@ authors:
     given-names: Daniel Ari
 version: "0.1.0"
 date-released: "2026-12-25"
-license: Apache-2.0
+license: MIT
 repository-code: "https://github.com/docxology/template_organetic_yuce"
 keywords:
   - evidence
