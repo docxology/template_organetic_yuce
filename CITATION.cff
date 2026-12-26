@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this template or example, cite it using the metadata below."
+type: software
+title: "template_organetic_yuce: Evidence-Grounded Refund Review Example"
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+version: "0.1.0"
+date-released: "2026-12-25"
+license: Apache-2.0
+repository-code: "https://github.com/docxology/template_organetic_yuce"
+keywords:
+  - evidence
+  - provenance
+  - yuce
+  - template
