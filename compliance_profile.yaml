@@ -1,0 +1,73 @@
+# Compliance profile for docxology public repositories.
+# Read by scripts/check_compliance.py; keep in sync with docs/repository-standard.md.
+standard: docxology-public-repository-standard
+standard_version: "0.1.0"
+inherits: docxology/template
+
+required_files:
+  - README.md
+  - LICENSE
+  - CITATION.cff
+  - CHANGELOG.md
+  - AGENTS.md
+  - CONTRIBUTING.md
+  - pyproject.toml
+  - docs/README.md
+  - docs/documentation-index.md
+  - docs/repository-standard.md
+  - docs/verification.md
+  - docs/manuscript/README.md
+  - docs/manuscript/config.yaml
+  - docs/manuscript/references.bib
+  - docs/api/README.md
+
+required_directories:
+  - docs
+  - docs/manuscript
+  - docs/api
+  - docs/guides
+  - tests
+  - .github/workflows
+
+recommended_files:
+  - codemeta.json
+  - compliance_profile.yaml
+  - run.sh
+  - docs/releases/v0.1.0.md
+
+tests:
+  minimum_test_files: 1
+  command: "uv run --offline --frozen coverage run -m unittest discover -s tests -v"
+
+manuscript:
+  root: docs/manuscript
+  config: docs/manuscript/config.yaml
+  bibliography: docs/manuscript/references.bib
+  render_manifest: output/manuscript/render_manifest.json
+  # The example code and tests read the top-level manuscript/refunds.md path;
+  # docs/manuscript/refunds.md is a byte-identical copy carrying the standard
+  # manuscript config/references. Keep both in sync.
+  equivalence:
+    canonical: docs/manuscript/refunds.md
+    code_referenced: manuscript/refunds.md
+    relation: byte-identical copy
+  wrapper: manuscript/refunds.md
+
+versioning:
+  scheme: semver-or-calver
+  sources:
+    - pyproject.toml
+    - CITATION.cff
+    - CHANGELOG.md
+
+api_docs:
+  directory: docs/api
+  generated_index: docs/api/index.md
+  command: "docs/api/index.md is maintained from src/ and scripts/ (no code generator)"
+
+severity_levels:
+  - critical
+  - major
+  - medium
+  - minor
+  - ambitious
