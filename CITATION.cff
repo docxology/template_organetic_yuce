@@ -5,8 +5,8 @@ title: "template_organetic_yuce: Evidence-Grounded Refund Review Example"
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
-version: "0.1.0"
-date-released: "2026-12-25"
+version: "2026.12.29"
+# Version 0.1.0 was released on 2026-12-25. Set date-released when this version ships.
 license: MIT
 repository-code: "https://github.com/docxology/template_organetic_yuce"
 keywords:

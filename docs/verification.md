@@ -27,7 +27,7 @@ uv run --offline --frozen python scripts/render_manuscript.py --root . --check
 | --- | --- | --- |
 | Example reproduction | `python -m scripts.refund` | all three journals verify against pinned receipts; report written under `output/refund-*/report.md` and matches `evidence/refunds/report.md` |
 | Tests | `coverage run -m unittest discover -s tests -v` | 13 tests pass against the actual `organetic-yuce==0.3.3` binary; branch coverage ≥ 90% |
-| Versioning | `scripts/check_versioning.py` | `0.1.0` consistent in `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
+| Versioning | `scripts/check_versioning.py` | `2026.12.29` consistent in `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
 | Manuscript sources | `scripts/render_manuscript.py` validation | `docs/manuscript/refunds.md` exists, is non-empty, and has no unresolved placeholders; byte-identical to `manuscript/refunds.md` |
 | Manuscript render | render then `--check` | deterministic manifest in `output/manuscript/`; sources and outputs match digests |
 | Compliance | `check_compliance.py --root .` from `template_docxology_public` | all required checks pass |
