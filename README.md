@@ -291,7 +291,7 @@ only; YuCe itself remains Apache-2.0.
 
 ## Citation, license, and verification
 
-- Citation metadata: [CITATION.cff](CITATION.cff) (version `0.1.0`, license
+- Citation metadata: [CITATION.cff](CITATION.cff) (version `2026.12.29`, license
   MIT, repository-code `https://github.com/docxology/template_organetic_yuce`).
 - License: [MIT License](LICENSE) covers this template; YuCe remains
   Apache-2.0.

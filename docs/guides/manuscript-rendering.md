@@ -4,7 +4,7 @@ Manuscript sources live in `docs/manuscript/`:
 
 - `config.yaml` — paper metadata (`paper.title`,
   `template_organetic_yuce: Evidence-Grounded Refund Review Example`,
-  `paper.version` `0.1.0`, authors, publication) and ordered `files`
+  `paper.version` `2026.12.29`, authors, publication) and ordered `files`
 - `references.bib` — bibliography (YuCe, this template, docxology/template,
   software citation principles)
 - `refunds.md` — the two-sentence refund manuscript with tracked sentence

@@ -2,7 +2,7 @@
 
 Sources for the evidence-grounded refund review example manuscript:
 
-- `config.yaml` — paper metadata (`paper.title`, `paper.version` `0.1.0`,
+- `config.yaml` — paper metadata (`paper.title`, `paper.version` `2026.12.29`,
   authors, publication) and the ordered `files` list (`refunds.md`)
 - `references.bib` — bibliography
 - `refunds.md` — the two-sentence refund manuscript rendered with tracked
