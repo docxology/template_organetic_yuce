@@ -1,11 +1,11 @@
 [project]
 name = "refund-evidence-example"
 version = "2026.12.29"
-requires-python = ">=3.10"
+requires-python = ">=3.14"
 dependencies = ["organetic-yuce==0.3.3"]
 
 [dependency-groups]
-dev = ["coverage>=7.6,<8", "pyyaml>=6.0"]
+dev = ["coverage>=7.18.0,<8", "pyyaml>=6.0.5"]
 
 [tool.uv]
 package = false

@@ -6,6 +6,10 @@ All notable changes to this template are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Require Python 3.14 for the refund example. Verify the same pinned YuCe kernel on 3.14 and 3.15 and check the API tables against source signatures.
+
 ## [2026.12.29] (planned)
 
 ### Changed

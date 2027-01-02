@@ -6,7 +6,7 @@ conclusion rests on a byte-exact quote tracked in a hash-chained journal.
 
 ## Setup
 
-Use Python 3.10+ with `uv` on a platform with the bundled YuCe executable
+Use Python 3.14+ with `uv` on a platform with the bundled YuCe executable
 (Windows x86-64, Linux x86-64 glibc 2.35+, macOS Intel/Apple silicon). Pin
 `organetic-yuce==0.3.3` and prepare the environment once with network access:
 

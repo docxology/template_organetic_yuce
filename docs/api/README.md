@@ -7,3 +7,5 @@ This repository is a small example template with four Python units under
 
 - [index.md](index.md) — module, class, function, and script reference.
 - [../refunds.md](../refunds.md) — how the example works end to end.
+
+Run `uv run --offline --frozen python -m unittest discover -s tests -p test_api.py` to check the signature tables against the refund runner and journal sources. Update the contract descriptions when evidence handling changes.

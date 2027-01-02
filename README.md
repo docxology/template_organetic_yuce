@@ -14,7 +14,7 @@ sentence needs review. Replace the policy with one that adds opening hours
 and both sentences need checking until their evidence is recorded again.
 
 [Read the generated report](evidence/refunds/report.md) or reproduce it with
-Python 3.10+ and [uv](https://docs.astral.sh/uv/). Run these commands from
+Python 3.14+ and [uv](https://docs.astral.sh/uv/). Run these commands from
 the project root. Prepare the locked dependencies once with network access:
 
 ```sh
