@@ -1,9 +1,12 @@
 # Verification — template_organetic_yuce
 
-Run these checks from a clean checkout at the project root. The example uses
-Python 3.10+ and `uv`; prepare the locked environment once with network
-access (`uv sync --frozen`, which also installs the `dev` group with
-`coverage` and `pyyaml`).
+Run these checks from a clean checkout at the project root. The package
+supports Python 3.10, but the full verification sequence uses Python 3.11 or
+newer because the version checker imports `tomllib`.
+
+Prepare the locked verification environment once with network access using
+`uv sync --frozen --python 3.11`. This also installs the `dev` group with
+`coverage` and `pyyaml`.
 
 ```bash
 # 1. Reproduce the example offline; prints the report and writes output/refund-*
