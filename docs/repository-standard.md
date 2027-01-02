@@ -1,4 +1,4 @@
-# docxology public-repository standard (v0.1.0)
+# docxology public-repository standard (v0.2.0)
 
 This document is the normative standard for repositories in the `docxology`
 fleet. It is aligned with `docxology/template` (the manuscript-rendering and
@@ -29,13 +29,32 @@ Requirement words: **MUST** = required (checker failure if absent),
 | `README.md` | MUST | Front door; MUST mention docs (`docs/`), tests, license, and citation |
 | `LICENSE` | MUST | OSI-approved license (Apache-2.0 for docxology) |
 | `CITATION.cff` | MUST | CFF 1.2.0 with `title`, `authors`, `license`, `repository-code`, `version` |
-| `CHANGELOG.md` | MUST | Keep a Changelog format; newest released heading matches the package version; keeps `Unreleased` (SHOULD) |
+| `CHANGELOG.md` | MUST | Keep a Changelog format; newest numbered heading matches the package version |
 | `AGENTS.md` | MUST | Working rules for human and AI contributors |
 | `CONTRIBUTING.md` | MUST | Development setup, contribution workflow, checks, release steps |
 | `pyproject.toml` | MUST | PEP 621 metadata declaring `[project].version` and dependencies (other stacks: equivalent manifest plus documented mapping) |
 | `codemeta.json` | SHOULD | CodeMeta software metadata |
 | `compliance_profile.yaml` | SHOULD | Declarative profile consumed by the conformance checker |
 | `run.sh` | SHOULD | Convenience entry point for common checks |
+
+### Python support and local verification
+
+Maintained Python packages require Python 3.14 or later. Test 3.14 and
+3.15 in CI. Keep interpreter pins, tooling and dependency locks aligned
+with the package metadata. Refresh locks with the current stable uv where
+used. Document the scope, rationale and verification of any exception.
+
+| Surface | Local check |
+| --- | --- |
+| Tests | `uv run --offline --frozen coverage run -m unittest discover -s tests -v` |
+| API reference | `python -m unittest discover -s tests -p test_api.py` |
+| Manuscript | `bash run.sh` |
+
+Check the hand-maintained refund tables against the source signatures. The frozen workflow renders and checks Markdown and HTML. See the [verification guide](verification.md) for prerequisites and the remaining gates.
+
+### Public Sidecar
+
+This public project opts in to the minimal Sidecar check. The profile must match the case-sensitive repository name. Keep the manifest and plain lock as the only two regular, non-executable UTF-8 files in `.docxology/`, with LF endings and a final newline. Preserve richer records and identifiers. Never apply this opt-in to private repositories.
 
 ## 3. `docs/` layout
 
@@ -89,7 +108,7 @@ Additional rules:
   generated.
 - `docs/api/index.md` SHOULD be a complete API reference generated from the
   package (for Python: modules, public functions, signatures, summaries).
-- Generated API docs MUST be reproducible: `scripts/build_api_docs.py --check`
+- Use the local API check above for authored references. A generator, where present,
   MUST fail when committed docs differ from generator output. Never hand-edit
   generated API docs.
 
@@ -114,7 +133,10 @@ Additional rules:
   1. `pyproject.toml` → `[project].version`
   2. package `__version__` (`src/<package>/__init__.py`)
   3. `CITATION.cff` → `version`
-  4. newest released `CHANGELOG.md` heading
+  4. newest numbered `CHANGELOG.md` heading
+- During development, mark the numbered heading `(planned)` below
+  `Unreleased`. Only a release uses the release date and requires a matching
+  released heading.
 - `CHANGELOG.md` MUST follow Keep a Changelog and SHOULD keep an `Unreleased`
   section.
 - Releases SHOULD add `docs/releases/v<version>.md` and record validation
@@ -149,12 +171,12 @@ meta-repo. Compliance with its conventions means, at minimum:
 
 ## 10. Fleet conformance workflow
 
-Run the checker against one repository or a directory of checkouts:
+Run the following examples from the public standard checkout with the target path set to this project:
 
 ```bash
 python scripts/check_compliance.py --root /path/to/repo
 python scripts/check_compliance.py --root /path/to/repo --json
-python scripts/check_compliance.py --fleet /Volumes/GitVault/Username/docxology/Public
+python scripts/check_compliance.py --fleet /path/to/docxology/Public
 ```
 
 Discovery issues across the fleet use five severity labels in the title prefix:
@@ -176,4 +198,4 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 - [ ] scripts: version check, API docs check, manuscript validate/render/check, compliance check
 - [ ] tests/ with real tests; .github/workflows CI runs tests and checks
 - [ ] Version consistent in pyproject, package, CITATION.cff, CHANGELOG.md
-- [ ] `python scripts/check_compliance.py --root .` passes all required checks
+- [ ] `python scripts/check_compliance.py --root /path/to/repo` passes all required checks

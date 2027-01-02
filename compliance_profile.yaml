@@ -1,7 +1,9 @@
 # Compliance profile for docxology public repositories.
 # Read by scripts/check_compliance.py; keep in sync with docs/repository-standard.md.
 standard: docxology-public-repository-standard
-standard_version: "0.1.0"
+standard_version: "0.2.0"
+python_minimum: "3.14"
+public_minimal_sidecar: template_organetic_yuce
 inherits: docxology/template
 
 required_files:
@@ -62,8 +64,8 @@ versioning:
 
 api_docs:
   directory: docs/api
-  generated_index: docs/api/index.md
-  command: "docs/api/index.md is maintained from src/ and scripts/ (no code generator)"
+  authored_reference: docs/api/index.md
+  command: "python -m unittest discover -s tests -p test_api.py"
 
 severity_levels:
   - critical
