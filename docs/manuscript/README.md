@@ -27,5 +27,8 @@ uv run --offline --frozen python scripts/render_manuscript.py --root . --formats
 uv run --offline --frozen python scripts/render_manuscript.py --root . --check
 ```
 
+`--check` verifies that the configuration, bibliography, and manuscript
+sections still match the inputs recorded by the render.
+
 Rendered output belongs under `output/manuscript/` (ignored by Git) and is
 never hand-edited.
