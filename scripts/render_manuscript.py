@@ -153,6 +153,11 @@ def check_manuscript(root: Path, output_dir=None):
     except json.JSONDecodeError as e:
         checks.append(_check("manuscript.render.manifest", "required", False, f"invalid manifest: {e}")); return checks
     base = root / MANUSCRIPT_DIR
+    for field, filename in (("config", "config.yaml"), ("bibliography", "references.bib")):
+        path = base / filename
+        matches = path.is_file() and _sha256(path) == manifest.get(field)
+        detail = f"{filename} matches manifest" if matches else f"{filename} differs from manifest or is missing"
+        checks.append(_check(f"manuscript.render.{field}", "required", matches, detail))
     stale = [n for n, d in (manifest.get("sources") or {}).items() if not (base / n).is_file() or _sha256(base / n) != d]
     checks.append(_check("manuscript.render.sources", "required", not stale, ", ".join(stale) or "sources match manifest"))
     bad = [n for n, d in (manifest.get("outputs") or {}).items() if not (out / n).is_file() or _sha256(out / n) != d]
